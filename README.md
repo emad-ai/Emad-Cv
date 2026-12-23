@@ -1,11 +1,36 @@
-<div align="center">
+# Emad Abdulhafeez Al-Adeep — Portfolio Website
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A redesigned, responsive, bilingual (English LTR / Arabic RTL) personal portfolio built with React, TypeScript, and Tailwind CSS for **Emad Abdulhafeez Hassan Al-Adeep**, Computer & Control Engineer and Software Developer.
 
-  <h1>Built with AI Studio</h2>
+## Included PDF CV Files
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+Two real, formatted A4 PDF resumes are included and directly downloadable without login:
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- **English CV:** `public/cv/Emad_Al-Adeep_CV_EN.pdf`
+- **Arabic CV (RTL):** `public/cv/Emad_Al-Adeep_CV_AR.pdf`
 
-</div>
+To regenerate both PDFs after updating details, edit `scripts/generate-cvs.mjs` and run:
+
+```bash
+node scripts/generate-cvs.mjs
+```
+
+## Adding Certificate Images Later
+
+Each certificate card reserves a clean framed slot for attaching official scanned images inside `public/certificates/`.
+
+## Development & Production Build
+
+```bash
+npm install
+npm run dev      # Start local dev server
+npm run lint     # Type-check with TypeScript
+npm run build    # Build production bundle into dist/
+```
+
+## Deploying to GitHub Pages
+
+1. Push this repository to GitHub (e.g., `emad-ai.github.io` or a project repo).
+2. If deploying to a project repository (`https://emad-ai.github.io/<repo-name>/`), update `base: '/<repo-name>/'` in `vite.config.ts` and adjust asset/PDF paths with `import.meta.env.BASE_URL`.
+3. For a root user site (`https://emad-ai.github.io/`), keep default `base: '/'`.
+4. Build and publish `dist/` via GitHub Actions (`actions/deploy-pages`) or `gh-pages`.

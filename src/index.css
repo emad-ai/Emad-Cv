@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1628;
+  --color-navy-deep: #070F1C;
+  --color-navy-soft: #10203A;
+  --color-royal: #17365D;
+  --color-royal-light: #234E84;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E6C75E;
+  --color-gold-dark: #A6841C;
+  --color-surface: #F4F6F9;
+  --font-en: "Inter", system-ui, -apple-system, sans-serif;
+  --font-ar: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-en);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  html[lang="ar"] {
+    font-family: var(--font-ar);
+  }
+
+  html[lang="en"] {
+    font-family: var(--font-en);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFFFFF;
+    color: #0B1628;
+  }
+
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.dir-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 22, 40, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 22, 40, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-surface {
+  background:
+    radial-gradient(ellipse 65% 60% at 88% 18%, rgba(23, 54, 93, 0.72), transparent 72%),
+    radial-gradient(ellipse 40% 45% at 10% 90%, rgba(212, 175, 55, 0.08), transparent 70%),
+    #0B1628;
+}
+
+.section-dark-surface {
+  background:
+    radial-gradient(ellipse 60% 55% at 15% 20%, rgba(23, 54, 93, 0.58), transparent 72%),
+    #0B1628;
+}
+
+/* Smooth GPU-friendly expand/collapse accordion panel */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 220ms ease;
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.compact-card {
+  box-shadow: 0 1px 2px rgba(11, 22, 40, 0.04);
+  transition: border-color 180ms ease,
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compact-card:hover {
+  border-color: rgba(23, 54, 93, 0.35);
+  box-shadow: 0 6px 20px -12px rgba(11, 22, 40, 0.16);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawerDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-drawer-drop {
+  animation: drawerDrop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .accordion-content {
+    transition: none;
+  }
+  .animate-modal-enter,
+  .animate-drawer-drop {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
